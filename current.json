@@ -1,5 +1,19 @@
 {
   "script": 1,
-  "sixm": "official",
-  "note": ""
+  "sixm": {
+    "build": "195-switch-looks",
+    "files": [
+      {
+        "name": "sixm.dll",
+        "url": "https://github.com/Doodoocaca/friend-mp-setup/releases/download/sixm-195-switch-looks/sixm.dll",
+        "sha256": "ae5ce9c107c3e0ee4d8c1343a06c255824f836b6609f4d59b9bc3da16c8798fa"
+      },
+      {
+        "name": "sixm_host.dll",
+        "url": "https://github.com/Doodoocaca/friend-mp-setup/releases/download/sixm-195-switch-looks/sixm_host.dll",
+        "sha256": "44b409342c2bce103372bbc165872fe5a273c9a6776237f192ac9e0a8af14a29"
+      }
+    ]
+  },
+  "note": "New FasterMP build: no more accidental character swap (D-pad Right), and other players' clothes show right. Same build 195."
 }
