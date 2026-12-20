@@ -1,19 +1,19 @@
 {
   "script": 1,
   "sixm": {
-    "build": "195-switch-looks",
+    "build": "197-down-1001",
     "files": [
       {
         "name": "sixm.dll",
-        "url": "https://github.com/Doodoocaca/friend-mp-setup/releases/download/sixm-195-switch-looks/sixm.dll",
-        "sha256": "ae5ce9c107c3e0ee4d8c1343a06c255824f836b6609f4d59b9bc3da16c8798fa"
+        "url": "https://github.com/Doodoocaca/friend-mp-setup/releases/download/sixm-197-down-1001/sixm.dll",
+        "sha256": "f5c4014236413838f4b2f712012d65a9be16a4134e3233a1e2d24a819e53f5b7"
       },
       {
         "name": "sixm_host.dll",
-        "url": "https://github.com/Doodoocaca/friend-mp-setup/releases/download/sixm-195-switch-looks/sixm_host.dll",
-        "sha256": "44b409342c2bce103372bbc165872fe5a273c9a6776237f192ac9e0a8af14a29"
+        "url": "https://github.com/Doodoocaca/friend-mp-setup/releases/download/sixm-197-down-1001/sixm_host.dll",
+        "sha256": "eba192e7d4b2a3be168ee7b9ab9d5556cb4ccdf43ddc8d8c8f61f70b3fabecd5"
       }
     ]
   },
-  "note": "New FasterMP build: no more accidental character swap (D-pad Right), and other players' clothes show right. Same build 195."
+  "note": "New FasterMP test build with the 'down' fix: a player who is shot down now stays lying on everyone's screen. Build 197, same as the server."
 }
