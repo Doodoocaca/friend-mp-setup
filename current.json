@@ -1,19 +1,19 @@
 {
   "script": 1,
   "sixm": {
-    "build": "197-down-1001",
+    "build": "197-down-1001-v2",
     "files": [
       {
         "name": "sixm.dll",
-        "url": "https://github.com/Doodoocaca/friend-mp-setup/releases/download/sixm-197-down-1001/sixm.dll",
-        "sha256": "f5c4014236413838f4b2f712012d65a9be16a4134e3233a1e2d24a819e53f5b7"
+        "url": "https://github.com/Doodoocaca/friend-mp-setup/releases/download/sixm-197-down-1001-v2/sixm.dll",
+        "sha256": "592fb5fb149892797f7d790e3e2ba4e157efe80b7702e0789c9144cf5f5a8805"
       },
       {
         "name": "sixm_host.dll",
-        "url": "https://github.com/Doodoocaca/friend-mp-setup/releases/download/sixm-197-down-1001/sixm_host.dll",
-        "sha256": "eba192e7d4b2a3be168ee7b9ab9d5556cb4ccdf43ddc8d8c8f61f70b3fabecd5"
+        "url": "https://github.com/Doodoocaca/friend-mp-setup/releases/download/sixm-197-down-1001-v2/sixm_host.dll",
+        "sha256": "47530a9648c85266295c8873a80b97ff075d51c38940062d489d2227ab584016"
       }
     ]
   },
-  "note": "New FasterMP test build with the 'down' fix: a player who is shot down now stays lying on everyone's screen. Build 197, same as the server."
+  "note": "Updated FasterMP test build: the 'down' fix, second version (shot-down players stay lying on everyone's screen; fixes for moving, getting up and falling). Build 197, same as the server."
 }
