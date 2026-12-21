@@ -1,5 +1,5 @@
 {
   "script": 1,
   "sixm": "official",
-  "note": "Updated FasterMP test build: the 'down' fix, second version (shot-down players stay lying on everyone's screen; fixes for moving, getting up and falling). Build 197, same as the server."
+  "note": "Back on the official FasterMP 197 release (the down fix is in it now). FasterMP updates itself again."
 }
