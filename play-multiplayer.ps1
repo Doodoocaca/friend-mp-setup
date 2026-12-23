@@ -11,9 +11,10 @@
 
 param([switch]$UpdateOnly, [switch]$Watch)
 
-$ScriptVersion = 1
+$ScriptVersion = 2
 $Repo = 'Doodoocaca/friend-mp-setup'
-$SixmRepo = 'traidy2222/sixm'
+# Official FasterMP downloads (GitHub's traidy2222 repos are gone since 2026-12-23).
+$SixmSite = 'https://fastermp.app/downloads'
 $SixmFiles = @('sixm.dll', 'sixm_host.dll')
 $NoUpdateMarker = 'Created by VODKA Multiplayer: FasterMP updates come from current.json.'
 
@@ -98,7 +99,7 @@ function Save-State([string]$Mode, [string]$Build) {
     Write-Utf8NoBom $StateFile $json
 }
 
-# SixM updates itself from the official releases unless no-update.txt exists.
+# SixM updates itself unless no-update.txt exists (builds up to 198 look on GitHub, which is gone).
 function Set-SelfUpdate([bool]$On) {
     if ($On) {
         if (Test-Path -LiteralPath $NoUpdate) {
@@ -112,34 +113,20 @@ function Set-SelfUpdate([bool]$On) {
 }
 
 function Sync-Official {
-    $release = Get-Text "https://api.github.com/repos/$SixmRepo/releases/latest" | ConvertFrom-Json
-    $assets = @($release.assets)
-    $sums = $null
+    # update.json = { build, sha256 (sixm.dll), host_sha256 (sixm_host.dll), ... }
+    $info = Get-Text "$SixmSite/update.json" | ConvertFrom-Json
+    $build = [string](Get-Prop $info 'build')
+    $want = @{ 'sixm.dll' = [string](Get-Prop $info 'sha256'); 'sixm_host.dll' = [string](Get-Prop $info 'host_sha256') }
     $changed = $false
     foreach ($name in $SixmFiles) {
-        $asset = $assets | Where-Object { $_.name -eq $name } | Select-Object -First 1
-        if (-not $asset) { throw "The official FasterMP release $($release.tag_name) has no $name." }
-        $sha = ''
-        $digest = Get-Prop $asset 'digest'
-        if ($digest -and $digest.StartsWith('sha256:')) { $sha = $digest.Substring(7) }
-        if (-not $sha) {
-            if ($null -eq $sums) {
-                $sumAsset = $assets | Where-Object { $_.name -eq 'SHA256SUMS.txt' } | Select-Object -First 1
-                if (-not $sumAsset) { throw "Can't check the official FasterMP download (no checksums)." }
-                $sums = Get-Text $sumAsset.browser_download_url
-            }
-            foreach ($line in ($sums -split "`n")) {
-                $parts = $line.Trim() -split '\s+\*?'
-                if ($parts.Count -ge 2 -and $parts[-1] -eq $name) { $sha = $parts[0] }
-            }
-            if (-not $sha) { throw "Can't check the official FasterMP download ($name not in checksums)." }
-        }
-        if (Install-File $asset.browser_download_url $sha (Join-Path $Mods $name)) { $changed = $true }
+        $sha = $want[$name]
+        if ($sha -notmatch '^[0-9a-fA-F]{64}$') { throw "Can't check the official FasterMP download (no checksum for $name)." }
+        if (Install-File "$SixmSite/$name" $sha (Join-Path $Mods $name)) { $changed = $true }
     }
     Set-SelfUpdate $true
-    Save-State 'official' $release.tag_name
-    if ($changed) { Say "FasterMP updated to the official $($release.tag_name)." }
-    else { Say "FasterMP: official $($release.tag_name) (up to date)." }
+    Save-State 'official' "build $build"
+    if ($changed) { Say "FasterMP updated to the official build $build." }
+    else { Say "FasterMP: official build $build (up to date)." }
 }
 
 function Sync-Custom($Sixm) {

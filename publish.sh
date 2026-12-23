@@ -3,7 +3,7 @@
 # His PC reads current.json from GitHub each time he starts multiplayer.
 #
 #   ./publish.sh status                 what current.json says now
-#   ./publish.sh official               he follows the official SixM releases (SixM updates itself)
+#   ./publish.sh official               he follows the official FasterMP build (fastermp.app/download)
 #   ./publish.sh custom [--label X] [--note "text"] [MODS_DIR]
 #                                       upload the DLLs in MODS_DIR (default: vodka-mp's mods,
 #                                       i.e. the build you play) as a release of this repo and

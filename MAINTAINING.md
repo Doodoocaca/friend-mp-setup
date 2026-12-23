@@ -7,7 +7,7 @@ Your friend's **VODKA Multiplayer** shortcut runs `play-multiplayer.ps1`. Each s
 ```bash
 ./publish.sh official
 ```
-He gets the newest official SixM release. SixM also updates itself in game.
+He gets the official FasterMP build from https://fastermp.app/download (the script reads `downloads/update.json` and checks the checksums). Builds up to 198 try to update themselves from GitHub, which is gone, so the script is what moves him to a new build.
 
 ```bash
 ./publish.sh custom
